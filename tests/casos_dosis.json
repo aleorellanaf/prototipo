@@ -1,0 +1,8 @@
+{
+  "origen": "PLACEHOLDER - valores aritmeticos de prueba, NO agronomicos. Reemplazar por los casos validados por el especialista (Duane Fuentes).",
+  "casos": [
+    {"dosis_por_ha": 2.5, "superficie_ha": 4, "esperado": 10.0},
+    {"dosis_por_ha": 0.75, "superficie_ha": 12.4, "esperado": 9.3},
+    {"dosis_por_ha": 1.2, "superficie_ha": 0.5, "esperado": 0.6}
+  ]
+}

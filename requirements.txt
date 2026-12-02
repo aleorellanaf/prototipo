@@ -1,0 +1,3 @@
+flask>=3.0
+openpyxl>=3.1   # exportacion a Excel (.xlsx)
+pyodbc>=5.0   # solo para SQL Server (produccion)

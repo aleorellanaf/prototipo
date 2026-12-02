@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AraucaníaAGR</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#195609">
+<link rel="icon" href="/img/icon-192.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <img src="/img/logo.png" alt="Logo AraucaníaAGR">
+  <h1>Araucanía<span>AGR</span></h1>
+  <div class="estado">
+    <span id="red" class="chip">…</span>
+    <span id="pend" class="chip">0 pendientes</span>
+    <button id="btnSync">Sincronizar</button>
+    <button id="btnSalir" hidden>Salir</button>
+  </div>
+</header>
+<nav>
+  <button data-tab="productor" class="on">Módulo Productor</button>
+  <button data-tab="agronomo">Módulo Agrónomo</button>
+</nav>
+<main id="vista"></main>
+<script src="/app.js"></script>
+</body>
+</html>

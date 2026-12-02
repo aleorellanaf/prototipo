@@ -1,0 +1,19 @@
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64          # la imagen de SQL Server solo existe para x86_64 (en M1 se emula)
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Express           # edición gratuita
+      MSSQL_SA_PASSWORD: ${SA_PASSWORD:-AgrDev#2026x}
+    ports: ["1433:1433"]
+    volumes: [sqldata:/var/opt/mssql]
+  web:
+    build: .
+    depends_on: [db]
+    ports: ["8000:8000"]
+    environment:
+      MSSQL_MASTER_CONN: "DRIVER={ODBC Driver 18 for SQL Server};SERVER=db,1433;DATABASE=master;UID=sa;PWD=${SA_PASSWORD:-AgrDev#2026x};TrustServerCertificate=yes"
+      SQLSERVER_CONN: "DRIVER={ODBC Driver 18 for SQL Server};SERVER=db,1433;DATABASE=AraucaniaAGR;UID=sa;PWD=${SA_PASSWORD:-AgrDev#2026x};TrustServerCertificate=yes"
+volumes:
+  sqldata:
